@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>N1 Kanji Tuần 3 Ngày 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF1EC; --surface:#FBFCF9; --ink:#1F3A5F; --ink-soft:#5A6B80;
+  --line:#D3DACF; --known:#4F7A35; --known-bg:#E3EDDA; --learn:#8E3B5E; --learn-bg:#F3E2EA;
+  --card-back:#1F3A5F; --card-back-ink:#F4F7FB; --accent:#B5862A;
+  --jp:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --vn:"Noto Sans",Roboto,"Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#141A22; --surface:#1C2430; --ink:#DCE5F0; --ink-soft:#93A3B6;
+    --line:#2C3746; --known:#9CC77E; --known-bg:#24331C; --learn:#E39BBB; --learn-bg:#3A2230;
+    --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141A22; --surface:#1C2430; --ink:#DCE5F0; --ink-soft:#93A3B6;
+  --line:#2C3746; --known:#9CC77E; --known-bg:#24331C; --learn:#E39BBB; --learn-bg:#3A2230;
+  --card-back:#C9D8EA; --card-back-ink:#14202E; --accent:#E2B860; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--vn);line-height:1.5;-webkit-font-smoothing:antialiased;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.eyebrow{font-family:var(--jp);font-size:.8rem;font-weight:500;letter-spacing:.04em;color:var(--accent);margin:0 0 4px}
+h1{font-family:var(--jp);font-weight:700;font-size:clamp(1.4rem,4vw,1.9rem);margin:0;text-wrap:balance}
+h1 small{display:block;font-family:var(--vn);font-weight:500;font-size:.88rem;color:var(--ink-soft);margin-top:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--learn);outline-offset:2px}
+
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:999px;font-weight:500;font-size:.9rem;color:var(--ink-soft)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.9rem;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--learn-bg);border-color:var(--learn);color:var(--learn)}
+select.chip{color:var(--ink);font-family:var(--vn);max-width:100%}
+
+/* Flashcard */
+.progress{display:flex;justify-content:space-between;font-size:.86rem;color:var(--ink-soft);margin:4px 2px 8px;font-variant-numeric:tabular-nums}
+.track{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:16px}
+.track i{display:block;height:100%;background:var(--ink);transition:width .25s}
+.scene{perspective:1200px}
+.card{position:relative;width:100%;max-width:100%;aspect-ratio:16/10;min-height:320px;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.card.flipped{transform:rotateY(180deg)}
+.card.tall{aspect-ratio:auto;min-height:560px}
+.b-ex{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:.86rem;max-width:46ch;margin-top:4px}
+.b-ex b{display:block;font-size:.78rem;opacity:.8}
+.b-ex .jp{font-weight:500}
+.q-explain .ex-row,.row .m .ex-row{display:block;margin-top:4px}
+.q-explain .ex-row b,.row .m .ex-row b{display:block;font-size:.78rem;color:var(--accent)}
+.q-explain .ex-row .jp{font-size:1rem}
+.row .m .ex-row{font-size:.85rem;color:var(--ink-soft)}
+.row .m .ex-row .jp{font-size:.9rem}
+.face{position:absolute;inset:0;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:40px 20px 34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;text-align:center}
+.front{background:var(--surface);border:1px solid var(--line);
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 44px;background-position:0 22px}
+.back{background:var(--card-back);color:var(--card-back-ink);transform:rotateY(180deg)}
+.big{font-size:clamp(2.2rem,9vw,3.6rem);line-height:1.25;padding:0 10px;word-break:break-word}
+.front .big,.front .phr{background:var(--surface)}
+.front .big.vn{font-size:clamp(1.3rem,5vw,2rem);max-width:30ch}
+.phr{font-family:var(--jp);font-weight:500;font-size:clamp(1rem,3.6vw,1.25rem);padding:2px 10px;color:var(--ink-soft)}
+.phr u{text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px;color:var(--ink)}
+.jp{font-family:var(--jp);font-weight:500}
+.vn{font-family:var(--vn);font-weight:600}
+.b-read{font-family:var(--jp);font-weight:500;font-size:clamp(1.5rem,6vw,2.3rem);line-height:1.25}
+.b-word{font-family:var(--jp);font-weight:500;font-size:clamp(2rem,8vw,3rem);line-height:1.25}
+.b-hv{font-size:.88rem;font-weight:700;letter-spacing:.08em;opacity:.78}
+.b-vn{font-size:clamp(1.05rem,3.6vw,1.3rem);font-weight:600;max-width:32ch}
+.b-phr{font-size:.92rem;opacity:.9;max-width:40ch}
+.b-phr .jp{font-weight:500}
+.b-easy{font-size:.8rem;opacity:.75;max-width:44ch;font-family:var(--jp)}
+.b-easy b{font-weight:700;margin-right:4px}
+.face .sub{position:absolute;bottom:12px;left:16px;right:16px;font-size:.82rem;opacity:.72}
+.focus{position:absolute;top:14px;left:16px;font-size:.82rem;font-weight:500;color:var(--ink-soft);font-family:var(--jp)}
+.back .focus{color:var(--card-back-ink);opacity:.7}
+.tags{position:absolute;top:12px;right:14px;display:flex;gap:6px}
+.tag{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:999px;font-family:var(--jp)}
+.tag.k{background:var(--known-bg);color:var(--known);font-family:var(--vn)}
+.tag.dv{background:var(--learn-bg);color:var(--learn)}
+.row .m .tag{margin-left:6px;padding:1px 8px;font-size:.7rem}
+.b-note{font-size:.8rem;opacity:.8;font-family:var(--jp);max-width:44ch}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.round{width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:1.3rem;display:grid;place-items:center}
+.marks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.mk{border-radius:12px;padding:11px 16px;font-weight:600;font-size:.9rem;border:1.5px solid}
+.mk.learn{border-color:var(--learn);color:var(--learn);background:var(--learn-bg)}
+.mk.known{border-color:var(--known);color:var(--known);background:var(--known-bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:18px}
+.link{border:0;background:none;color:var(--ink-soft);font-size:.86rem;text-decoration:underline;text-underline-offset:3px;padding:6px 8px}
+.link.danger{color:var(--learn);font-weight:600}
+.hint{text-align:center;font-size:.78rem;color:var(--ink-soft);margin-top:6px}
+
+/* Quiz */
+.q-type{margin-bottom:12px}
+.q-prompt{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px 20px;text-align:center;margin-bottom:14px}
+.q-ask{font-size:.84rem;color:var(--ink-soft);margin:0 0 6px}
+.q-ask .jp{font-size:1rem;color:var(--ink)}
+.q-prompt .big{font-size:clamp(1.8rem,7vw,2.6rem);display:block}
+.q-prompt .big.vn{font-size:clamp(1.3rem,5vw,1.9rem)}
+.q-prompt .big u{text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:480px){.opts{grid-template-columns:1fr}}
+.opt{border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;text-align:left;font-size:1.05rem;min-height:56px;display:flex;gap:10px;align-items:center;min-width:0}
+.opt span{min-width:0;word-break:break-word}
+.opt kbd{font-family:var(--vn);font-size:.74rem;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink-soft)}
+.opt.right{border-color:var(--known);background:var(--known-bg);color:var(--known)}
+.opt.wrong{border-color:var(--learn);background:var(--learn-bg);color:var(--learn)}
+.q-explain{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px dashed var(--line);font-size:.92rem}
+.q-explain .jp{font-size:1.1rem}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:.9rem;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.primary{background:var(--ink);color:var(--paper);border:0;border-radius:12px;padding:11px 20px;font-weight:600}
+
+/* List */
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;margin-bottom:12px}
+.grp{margin-bottom:14px}
+.grp h2{font-family:var(--jp);font-size:.95rem;margin:0 0 6px 4px;color:var(--ink-soft);font-weight:500}
+.grp h2 b{color:var(--accent);font-size:1.15rem;font-weight:700;margin-right:8px;}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) auto;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .w{display:flex;flex-direction:column;min-width:0}
+.row .w .jp{font-size:1.2rem;line-height:1.35}
+.row .w .rd{font-family:var(--jp);font-size:.85rem;color:var(--ink-soft)}
+.row .m{min-width:0}
+.row .m .hv{font-size:.74rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
+.row .m .vn{font-weight:400;display:block}
+.row .m .ph{display:block;font-family:var(--jp);font-size:.85rem;color:var(--ink-soft)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dot.k{background:var(--known)}
+.empty{padding:24px;text-align:center;color:var(--ink-soft)}
+@media (prefers-reduced-motion:reduce){.card,.track i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">総まとめ N1 漢字 · 第3週 6日目</p>
+      <h1>用いる・率いる・悔いる<small>動詞③ · Động từ đọc âm Kun · <span id="total"></span> từ</small></h1>
+    </div>
+    <div class="seg" role="group" aria-label="Chế độ">
+      <button data-mode="cards" aria-pressed="true">Thẻ lật</button>
+      <button data-mode="quiz" aria-pressed="false">Trắc nghiệm</button>
+      <button data-mode="list" aria-pressed="false">Danh sách</button>
+    </div>
+  </header>
+
+  <div class="bar">
+    <select class="chip" id="grpSel" aria-label="Chọn nhóm Kanji"></select>
+    <button class="chip" id="onlyLearn" aria-pressed="false">Chỉ từ chưa thuộc</button>
+  </div>
+
+  <!-- Cards -->
+  <section id="v-cards">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Mặt trước của thẻ">
+        <button data-dir="jv" aria-pressed="true">Kanji → Đọc, nghĩa</button>
+        <button data-dir="vj" aria-pressed="false">Nghĩa → Kanji</button>
+      </div>
+    </div>
+    <div class="progress"><span id="pos"></span><span id="knownCount"></span></div>
+    <div class="track"><i id="bar"></i></div>
+    <div class="scene">
+      <button class="card" id="card" aria-label="Bấm để lật thẻ">
+        <div class="face front"><span class="focus" id="focusF"></span><span class="tags" id="tagsF"></span><span class="big" id="frontTxt"></span><span class="phr" id="frontPhr"></span><span class="sub">Bấm để lật</span></div>
+        <div class="face back"><span class="focus" id="focusB"></span><span id="backBox" style="display:flex;flex-direction:column;align-items:center;gap:6px"></span></div>
+      </button>
+    </div>
+    <div class="nav">
+      <button class="round" id="prev" aria-label="Thẻ trước">‹</button>
+      <div class="marks">
+        <button class="mk learn" id="mLearn">Chưa thuộc</button>
+        <button class="mk known" id="mKnown">Đã thuộc</button>
+      </div>
+      <button class="round" id="next" aria-label="Thẻ sau">›</button>
+    </div>
+    <div class="tools">
+      <button class="link" id="shuffle">Xáo trộn</button>
+      <button class="link" id="order">Về thứ tự gốc</button>
+      <button class="link" id="reset">Xóa đánh dấu</button>
+      <span id="resetConfirm" hidden><button class="link danger" id="resetYes">Xóa hết</button><button class="link" id="resetNo">Hủy</button></span>
+    </div>
+    <p class="hint">Phím tắt: Space lật thẻ · ← → chuyển thẻ · 1 chưa thuộc · 2 đã thuộc</p>
+  </section>
+
+  <!-- Quiz -->
+  <section id="v-quiz" hidden>
+    <div class="seg q-type" role="group" aria-label="Dạng câu hỏi">
+      <button data-qt="read" aria-pressed="true">Chọn cách đọc</button>
+      <button data-qt="mean" aria-pressed="false">Chọn nghĩa</button>
+      <button data-qt="kanji" aria-pressed="false">Chọn Kanji</button>
+    </div>
+    <div class="q-prompt"><p class="q-ask" id="qAsk"></p><span class="big" id="qTxt"></span></div>
+    <div class="opts" id="opts"></div>
+    <div class="q-explain" id="qExplain" hidden></div>
+    <div class="q-foot"><span id="score">Đúng 0 / 0</span><button class="primary" id="qNext" hidden>Câu tiếp</button></div>
+  </section>
+
+  <!-- List -->
+  <section id="v-list" hidden>
+    <input class="search" id="search" type="search" placeholder="Tìm theo Kanji, cách đọc, Hán Việt hoặc nghĩa">
+    <div id="list"></div>
+  </section>
+</div>
+
+<script>
+/* Nhóm | Kanji | Hán Việt | 既習の読み (sách: やさしい読み; trống = sách không ghi) | Từ | Cách đọc | Nghĩa | Cụm (sách) | Nghĩa cụm | Cách đọc nhiễu | Nhãn (派生語 = sách đánh dấu ⊃) | Ghi chú | Nghĩa mở rộng + ví dụ (nhãn::cụm::dịch;;…) */
+const RAW = `〜る（い段）・〜びる|煮|CHỬ||煮る|にる|nấu, ninh trong nước|野菜を煮る|nấu rau củ|いる,くいる,おびる||Cùng cách đọc, khác chữ và nghĩa: 煮る／似る（にる）— nấu, ninh／giống|
+〜る（い段）・〜びる|射|XẠ||射る|いる|bắn (cung tên)|矢を射る|bắn tên|にる,くいる,おびる|||
+〜る（い段）・〜びる|用|DỤNG||用いる|もちいる|dùng, sử dụng; bổ dụng (người)|閣僚に民間人を用いる|bổ nhiệm người ngoài chính giới làm thành viên nội các|ひきいる,むくいる,くいる|||
+〜る（い段）・〜びる|率|SUẤT||率いる|ひきいる|dẫn dắt, chỉ huy|チームを率いる|dẫn dắt đội|もちいる,むくいる,おびる|||
+〜る（い段）・〜びる|報|BÁO||報いる|むくいる|đền đáp, báo đáp|恩に報いる|đền ơn|くいる,ひきいる,もちいる|||
+〜る（い段）・〜びる|悔|HỐI||悔いる|くいる|hối hận, ăn năn|失言を悔いる|hối hận vì lỡ lời|むくいる,いる,にる|||
+〜る（い段）・〜びる|帯|ĐỚI||帯びる|おびる|mang, có (tính chất, sắc thái…)|熱を帯びる|nóng lên ／ trở nên sôi nổi (tùy ngữ cảnh)|くいる,いる,にる|||
+〜える|備|BỊ||備える|そなえる|chuẩn bị, phòng bị; trang bị|災害に備える|chuẩn bị ứng phó với thiên tai|ひかえる,きたえる,たくわえる||Cùng cách đọc, khác chữ và nghĩa: 備える／供える（そなえる）— chuẩn bị, trang bị／dâng cúng|
+〜える|蓄|SÚC||蓄える|たくわえる|tích trữ, tích lũy|力を蓄える|tích lũy sức lực|そなえる,うったえる,きたえる|||
+〜える|訴|TỐ||訴える|うったえる|kiện; bày tỏ, kêu về (nỗi đau, tình trạng khó chịu…)|人を訴える／苦痛を訴える|kiện người khác ／ kêu đau, bày tỏ sự đau đớn|たくわえる,ひかえる,そなえる|||
+〜える|控|KHỐNG||控える|ひかえる|hạn chế, kiềm chế|外出を控える／発言を控える|hạn chế ra ngoài ／ hạn chế phát biểu|きたえる,そなえる,うったえる||控え室（ひかえしつ）→ phòng chờ・領収書の控え（ひかえ）→ bản lưu của biên lai|
+〜える|鍛|ĐOÁN||鍛える|きたえる|rèn luyện|体を鍛える|rèn luyện thân thể|ひかえる,そなえる,たくわえる|||
+〜れる|暴|BẠO||暴れる|あばれる|quậy phá, làm loạn|酔っ払いが暴れる|người say quậy phá|はなれる,かくれる,ふくれる|||
+〜れる|枯|KHÔ||枯れる|かれる|khô héo, chết (cây)|植物が枯れる|cây bị héo|たれる,もれる,ゆれる|||
+〜れる|隠|ẨN||隠れる|かくれる|trốn, ẩn nấp|物陰に隠れる|nấp ở chỗ khuất, nấp sau vật che|ふくれる,はなれる,あばれる|||
+〜れる|垂|THÙY||垂れる|たれる|rủ xuống; nhỏ giọt|汁が垂れる|nước / nước canh nhỏ xuống|かれる,もれる,ゆれる|||
+〜れる|漏|LẬU||漏れる|もれる|rò rỉ, lọt ra|空気が漏れる|không khí bị rò rỉ|たれる,ゆれる,かれる|||
+〜れる|膨|BÀNH||膨れる|ふくれる|phồng lên, căng phồng|腹が膨れる|bụng no căng|かくれる,はなれる,あばれる|||
+〜れる|離|LY||離れる|はなれる|rời xa, tách khỏi|故郷を離れる|rời quê hương|あばれる,かくれる,ふくれる|||
+〜れる|揺|DAO||揺れる|ゆれる|rung, lắc; dao động (tâm trạng)|風に揺れる／心が揺れる|đung đưa trong gió ／ lòng dao động|もれる,たれる,かれる|||
+〜せる・〜める|伏|PHỤC||伏せる|ふせる|úp xuống; cúi (mặt)|顔を伏せる|cúi mặt xuống|のせる,ほめる,さだめる|||
+〜せる・〜める|載|TẢI||載せる|のせる|đăng (bài); đặt, chất lên|記事を載せる|đăng bài báo|ふせる,ほめる,ゆるめる||Cùng cách đọc, khác chữ và nghĩa: 載せる／乗せる（のせる）— đăng bài, đặt hoặc chất lên／cho lên xe|
+〜せる・〜める|改|CẢI||改める|あらためる|sửa đổi, thay đổi|料金を改める|điều chỉnh mức phí|さだめる,なぐさめる,ゆるめる|||
+〜せる・〜める|定|ĐỊNH||定める|さだめる|quy định, đặt ra|規則を定める|đặt ra quy tắc|あらためる,なぐさめる,ゆるめる|||
+〜せる・〜める|慰|ÚY||慰める|なぐさめる|an ủi|友人を慰める|an ủi bạn|あらためる,さだめる,ゆるめる|||
+〜せる・〜める|褒|BAO||褒める|ほめる|khen|子を褒める|khen con|ゆるめる,さだめる,あらためる|||
+〜せる・〜める|緩|HOÃN||緩める|ゆるめる|nới lỏng; giảm (tốc độ)|ベルトを緩める／スピードを緩める|nới thắt lưng ／ giảm tốc độ|ほめる,さだめる,あらためる|||
+〜ける・〜げる|授|THỤ||授ける|さずける|truyền cho, ban cho|知恵を授ける|truyền cho kiến thức, chỉ bảo cách làm|もうける,ばける,かける|||
+〜ける・〜げる|化|HÓA||化ける|ばける|hóa thành, biến thành|人間に化ける|hóa thành người|かける,つける,さずける|||
+〜ける・〜げる|設|THIẾT||設ける|もうける|thiết lập, tạo ra|機会を設ける|tạo cơ hội|さずける,かける,ばける||Cùng cách đọc, khác chữ và nghĩa: 設ける／儲ける（もうける）— thiết lập, tạo ra／kiếm lời|
+〜ける・〜げる|掛|QUẢI||掛ける|かける|treo|絵を壁に掛ける|treo tranh lên tường|ばける,つける,もうける|||
+〜ける・〜げる|漬|TÍ||漬ける|つける|ngâm; muối (dưa, rau)|野菜を塩で漬ける|muối rau|かける,ばける,つげる||Cùng cách đọc, khác chữ và nghĩa: 漬ける／付ける（つける）— ngâm, muối／gắn, đính|
+〜ける・〜げる|漬|TÍ||漬け物|つけもの|đồ muối, dưa muối|||かけもの,あげもの,にもの|派生語||
+〜ける・〜げる|揚|DƯƠNG||揚げる|あげる|chiên, rán ngập dầu|油で揚げる|chiên bằng dầu|つげる,とげる,かかげる||Cùng cách đọc, khác chữ và nghĩa: 揚げる／上げる／挙げる（あげる）— chiên／nâng lên／nêu ra, giơ lên|
+〜ける・〜げる|告|CÁO||告げる|つげる|báo, báo hiệu|春を告げる|báo hiệu mùa xuân|とげる,あげる,かかげる|||
+〜ける・〜げる|遂|TOẠI||遂げる|とげる|đạt được, hoàn thành|急成長を遂げる|phát triển nhanh chóng, đạt sự tăng trưởng vượt bậc|つげる,あげる,かかげる|||
+〜ける・〜げる|掲|YẾT||掲げる|かかげる|giương, nêu cao|スローガンを掲げる|nêu cao khẩu hiệu|あげる,つげる,とげる|||`;
+
+const WORDS = RAW.trim().split("\n").map((l,i)=>{
+  const [g,k,hv,easy,w,r,vn,ph,phvn,dis,tag,note,ex]=l.split("|").map(s=>(s||"").trim());
+  return {id:i,g,k,hv,easy,w,r,vn,ph,phvn,dis:dis.split(","),tag,note,ex:ex?ex.split(";;").map(e=>{const [lb,jp,v]=e.split("::");return {lb,jp,v};}):[]};
+});
+const GROUPS=[...new Set(WORDS.map(w=>w.g))];
+/* Cặp gần nghĩa: không dùng làm đáp án nhiễu cho nhau (Chọn nghĩa / Chọn Kanji) */
+const AVOID=[["備える","蓄える"],["漏れる","垂れる"],["掛ける","掲げる"],["載せる","掲げる"],["漬ける","漬け物"]];
+const avoidPair=(a,b)=>AVOID.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
+const exNode=(w,cls)=>{const box=el("span",cls);w.ex.forEach(e=>{const r=el("span","ex-row");r.append(el("b",null,e.lb),el("span","jp",e.jp),document.createTextNode(" — "+e.v));box.append(r);});return box;};
+const GROUP_KANJI=Object.fromEntries(GROUPS.map(g=>[g,[...new Set(WORDS.filter(w=>w.g===g).map(w=>w.k))].join(" ")]));
+const KEY="kyowa-n1-kanji-w3d6-known";
+let known=new Set();
+try{known=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...known]))}catch(e){}};
+
+let mode="cards", dir="jv", qt="read", grp="all", onlyLearn=false, order=WORDS.map(w=>w.id), idx=0;
+const $=id=>document.getElementById(id);
+$("total").textContent=WORDS.length;
+$("grpSel").innerHTML='<option value="all">Tất cả nhóm</option>'+GROUPS.map(g=>`<option value="${g}">${g} · ${WORDS.filter(w=>w.g===g).length} từ</option>`).join("");
+
+const inScope=w=>(grp==="all"||w.g===grp);
+const deck=()=>order.map(i=>WORDS[i]).filter(inScope).filter(w=>!onlyLearn||!known.has(w.id));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;};
+/* Gạch chân chữ Kanji trọng tâm + okurigana trong cụm (vd: 名を<u>汚す</u>) */
+function phraseNode(w,cls){
+  const s=el("span",cls); if(!w.ph){s.textContent=w.w;return s;} const re=new RegExp(w.k+"[ぁ-ん]*");
+  w.ph.split("／").forEach((part,i)=>{
+    if(i) s.append(document.createTextNode("／"));
+    const m=part.match(re);
+    if(!m){s.append(document.createTextNode(part));return;}
+    s.append(document.createTextNode(part.slice(0,m.index)),el("u",null,m[0]),document.createTextNode(part.slice(m.index+m[0].length)));
+  });
+  return s;
+}
+
+/* Cards */
+function renderCard(){
+  const d=deck(), card=$("card"), box=$("backBox");
+  card.classList.remove("flipped");
+  $("knownCount").textContent=`Đã thuộc ${known.size}/${WORDS.length}`;
+  if(!d.length){
+    $("frontTxt").className="big vn";$("frontTxt").textContent="Thuộc hết rồi!";$("frontPhr").textContent="";
+    box.innerHTML="";$("focusF").textContent="";$("focusB").textContent="";
+    $("pos").textContent="0 / 0";$("bar").style.width="100%";$("tagsF").innerHTML="";card.classList.remove("tall");return;
+  }
+  if(idx>=d.length) idx=d.length-1; if(idx<0) idx=0;
+  const w=d[idx];
+  card.classList.toggle("tall",w.ex.length>2);
+  const focus=`${w.k} · ${w.hv}`;
+  $("focusF").textContent=dir==="jv"?focus:"";
+  $("focusB").textContent=focus;
+  const fp=$("frontPhr"); fp.innerHTML="";
+  if(dir==="jv"){$("frontTxt").className="big jp";$("frontTxt").textContent=w.w;if(w.ph) fp.append(phraseNode(w));}
+  else{$("frontTxt").className="big vn";$("frontTxt").textContent=w.vn;}
+  box.innerHTML="";
+  const extra=[];
+  if(w.ph&&!w.ex.some(e=>e.jp===w.ph)){const phr=el("span","b-phr"); phr.append(el("span","jp",w.ph),document.createTextNode(" — "+w.phvn)); extra.push(phr);}
+  if(w.easy){const easy=el("span","b-easy"); easy.append(el("b",null,"既習の読み"),document.createTextNode(w.easy)); extra.push(easy);}
+  if(w.ex.length) extra.push(exNode(w,"b-ex"));
+  if(w.note) extra.push(el("span","b-note","※ "+w.note));
+  if(dir==="jv"){box.append(el("span","b-read",w.r),el("span","b-hv",w.hv),el("span","b-vn",w.vn),...extra);}
+  else{box.append(el("span","b-word",w.w),el("span","b-read",w.r),el("span","b-hv",w.hv),...extra);}
+  const tg=$("tagsF"); tg.innerHTML=""; if(w.tag&&dir==="jv") tg.append(el("span","tag dv",w.tag)); if(known.has(w.id)) tg.append(el("span","tag k","Đã thuộc"));
+  $("pos").textContent=`${idx+1} / ${d.length}`;
+  $("bar").style.width=((idx+1)/d.length*100)+"%";
+}
+const flip=()=>{if(deck().length)$("card").classList.toggle("flipped")};
+const go=s=>{const n=deck().length;if(!n)return;
+  const c=$("card"); if(c.classList.contains("flipped")){c.classList.remove("flipped");setTimeout(()=>{idx=(idx+s+n)%n;renderCard();},220);}
+  else{idx=(idx+s+n)%n;renderCard();}};
+function mark(isKnown){
+  const d=deck(); if(!d.length) return; const w=d[idx];
+  isKnown?known.add(w.id):known.delete(w.id); save();
+  if(onlyLearn && isKnown){renderCard();} else go(1);
+}
+$("card").onclick=flip; $("prev").onclick=()=>go(-1); $("next").onclick=()=>go(1);
+$("mKnown").onclick=()=>mark(true); $("mLearn").onclick=()=>mark(false);
+$("shuffle").onclick=()=>{order=shuffle(order);idx=0;renderCard();};
+$("order").onclick=()=>{order=WORDS.map(w=>w.id);idx=0;renderCard();};
+$("reset").onclick=()=>{$("reset").hidden=true;$("resetConfirm").hidden=false;};
+$("resetNo").onclick=()=>{$("reset").hidden=false;$("resetConfirm").hidden=true;};
+$("resetYes").onclick=()=>{known.clear();save();$("reset").hidden=false;$("resetConfirm").hidden=true;renderAll();};
+
+/* Quiz
+   - Chọn cách đọc: đề là cụm sách (gạch chân từ); nhiễu = cách đọc của động từ khác trong bài, cùng đuôi
+     (ngoại lệ: thẻ 派生語 漬け物 dùng bộ danh từ riêng かけもの・あげもの・にもの, nằm ngoài 36 động từ)
+   - Chọn nghĩa / Chọn Kanji: nhiễu ưu tiên cùng nhóm */
+const QT={
+  read:{ask:w=>w.ph?["Cách đọc của「",w.w,"」trong cụm này là?"]:["Cách đọc đúng là?"],p:w=>({node:phraseNode(w),c:"jp"}),a:w=>({t:w.r,c:"jp"})},
+  mean:{ask:w=>w.ph?["Nghĩa của「",w.w,"」trong cụm này là?"]:["Nghĩa đúng là?"],p:w=>({node:phraseNode(w),c:"jp"}),a:w=>({t:w.vn,c:"vn"})},
+  kanji:{ask:()=>["Từ Kanji đúng là?"],p:w=>({t:w.vn,c:"vn"}),a:w=>({t:w.w,c:"jp"})}
+};
+let qWord=null, answered=false, right=0, total=0;
+function newQuestion(){
+  const t=QT[qt];
+  const pool=deck().length?deck():WORDS.filter(inScope);
+  qWord=pool[Math.floor(Math.random()*pool.length)];
+  const correct=t.a(qWord).t;
+  let opts;
+  if(qt==="read"){
+    opts=shuffle([{ok:true,t:correct},...qWord.dis.filter(x=>x!==correct).slice(0,3).map(x=>({ok:false,t:x}))]).map(o=>({...o,c:"jp"}));
+  }else{
+    const seen=new Set([correct]);
+    const cand=[...shuffle(WORDS.filter(w=>w.g===qWord.g&&w.id!==qWord.id)),...shuffle(WORDS.filter(w=>w.g!==qWord.g))];
+    const others=[];
+    for(const w of cand){const v=t.a(w).t; if(avoidPair(w.w,qWord.w)) continue; if(!seen.has(v)){seen.add(v);others.push({ok:false,t:v,c:t.a(w).c});} if(others.length===3)break;}
+    opts=shuffle([{ok:true,t:correct,c:t.a(qWord).c},...others]);
+  }
+  const ask=$("qAsk"); ask.innerHTML="";
+  const parts=t.ask(qWord); parts.forEach((p,i)=>ask.append(i===1?el("span","jp",p):document.createTextNode(p)));
+  const p=t.p(qWord), q=$("qTxt"); q.className="big "+p.c; q.innerHTML="";
+  if(p.node){p.node.className="";q.append(p.node);} else q.textContent=p.t;
+  $("opts").innerHTML="";
+  opts.forEach((o,i)=>{
+    const b=el("button","opt"); b.dataset.ok=o.ok;
+    b.append(el("kbd",null,String(i+1)),el("span",o.c,o.t));
+    b.onclick=()=>pick(b); $("opts").appendChild(b);
+  });
+  answered=false; $("qNext").hidden=true; $("qExplain").hidden=true;
+}
+function pick(btn){
+  if(answered) return; answered=true; total++;
+  const ok=btn.dataset.ok==="true"; if(ok) right++;
+  [...$("opts").children].forEach(b=>{if(b.dataset.ok==="true")b.classList.add("right");});
+  if(!ok) btn.classList.add("wrong");
+  $("score").textContent=`Đúng ${right} / ${total}`;
+  const x=$("qExplain"); x.innerHTML="";
+  x.append(el("span","jp",qWord.w+"　"),el("span","jp",qWord.r),document.createElement("br"),
+    el("span",null,`${qWord.hv} · ${qWord.vn}${qWord.tag?" · "+qWord.tag:""}`));
+  if(qWord.ph) x.append(document.createElement("br"),el("span","jp",qWord.ph),el("span",null," — "+qWord.phvn));
+  if(qWord.easy) x.append(document.createElement("br"),el("span","jp","既習の読み："+qWord.easy));
+  if(qWord.ex.length) x.append(exNode(qWord,"ex-box"));
+  if(qWord.note) x.append(document.createElement("br"),el("span","jp","※ "+qWord.note));
+  x.hidden=false;
+  $("qNext").hidden=false; $("qNext").focus();
+}
+$("qNext").onclick=newQuestion;
+
+/* List */
+function renderList(){
+  const s=$("search").value.trim().toLowerCase();
+  const items=WORDS.filter(inScope).filter(w=>!s||[w.w,w.r,w.k,w.ph,w.easy,w.hv.toLowerCase(),w.vn.toLowerCase(),w.phvn.toLowerCase()].some(f=>f.includes(s))).filter(w=>!onlyLearn||!known.has(w.id));
+  const box=$("list"); box.innerHTML="";
+  if(!items.length){box.innerHTML='<div class="list"><div class="empty">Không có từ nào khớp. Thử từ khác nhé.</div></div>';return;}
+  GROUPS.forEach(g=>{
+    const its=items.filter(w=>w.g===g); if(!its.length) return;
+    const sec=el("div","grp"); const h=el("h2"); h.append(el("b",null,g),document.createTextNode(WORDS.filter(w=>w.g===g).length+" từ"));
+    const lst=el("div","list");
+    its.forEach(w=>{
+      const r=el("div","row");
+      const a=el("div","w"); a.append(el("span","jp",w.w),el("span","rd",w.r));
+      const m=el("div","m"); const hv=el("span","hv",w.hv); if(w.tag) hv.append(el("span","tag dv",w.tag)); m.append(hv,el("span","vn",w.vn)); if(w.ph) m.append(el("span","ph",w.ph+" — "+w.phvn)); if(w.ex.length) m.append(exNode(w,"ex-list")); if(w.note) m.append(el("span","ph","※ "+w.note));
+      const d=el("span","dot"+(known.has(w.id)?" k":"")); d.title=known.has(w.id)?"Đã thuộc":"Chưa thuộc";
+      r.append(a,m,d); lst.appendChild(r);
+    });
+    sec.append(h,lst); box.appendChild(sec);
+  });
+}
+$("search").oninput=renderList;
+
+/* Switches */
+function renderAll(){
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+  document.querySelectorAll("[data-dir]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.dir===dir));
+  document.querySelectorAll("[data-qt]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.qt===qt));
+  $("onlyLearn").setAttribute("aria-pressed",onlyLearn);
+  ["cards","quiz","list"].forEach(m=>$("v-"+m).hidden=m!==mode);
+  if(mode==="cards") renderCard(); else if(mode==="quiz") newQuestion(); else renderList();
+}
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;renderAll();});
+document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{dir=b.dataset.dir;renderAll();});
+document.querySelectorAll("[data-qt]").forEach(b=>b.onclick=()=>{qt=b.dataset.qt;renderAll();});
+$("grpSel").onchange=e=>{grp=e.target.value;idx=0;renderAll();};
+$("onlyLearn").onclick=()=>{onlyLearn=!onlyLearn;idx=0;renderAll();};
+
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT"||e.target.tagName==="SELECT") return;
+  if(mode==="cards"){
+    if(e.code==="Space"){e.preventDefault();flip();}
+    else if(e.key==="ArrowRight") go(1);
+    else if(e.key==="ArrowLeft") go(-1);
+    else if(e.key==="1") mark(false);
+    else if(e.key==="2") mark(true);
+  } else if(mode==="quiz"){
+    const n=parseInt(e.key,10);
+    if(n>=1&&n<=4&&!answered){const b=$("opts").children[n-1];if(b)pick(b);}
+    else if((e.key==="Enter"||e.code==="Space")&&answered){e.preventDefault();newQuestion();}
+  }
+});
+renderAll();
+</script>
+</body>
+</html>
